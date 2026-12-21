@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC Verse LK — Order &amp; Profit Dashboard</title>
+  <title>PC Verse LK — Order & Profit Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -16,7 +15,14 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e32',
+              900: '#0f172a',
+              950: '#080d1a',
+            }
           }
         }
       }
@@ -24,417 +30,330 @@
   </script>
   <style>
     body {
-      background-color: #090d16;
+      background-color: #080d1a;
       color: #f1f5f9;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%);
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.07), transparent 38%);
       min-height: 100vh;
     }
     .glass-card {
       background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.12);
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .glass-input {
+      background: rgba(8, 13, 26, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080d1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-slate-950">
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- ========================================================= -->
-  <!-- TOP NAVIGATION BAR                                        -->
-  <!-- ========================================================= -->
-  <header class="sticky top-0 z-30 glass-card border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      
-      <!-- Brand Identity -->
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-emerald-500/20">
-            <i class="ph-bold ph-desktop-tower text-xl"></i>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 glass-card border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <svg class="w-5 h-5 text-slate-950 font-bold" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">PC Verse LK</h1>
+            <span id="roleBadge" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/25">Admin</span>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">PC Verse LK</h1>
-              <span id="roleBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                Admin Dashboard
-              </span>
-            </div>
-            <p id="headerSubtitle" class="text-xs text-slate-400">Aralaganwila • Google Sheets Live Sync</p>
-          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Dec 2026 Price List &bull; Shyamal Sheet Live Sync</p>
         </div>
       </div>
 
-      <!-- Admin Header Actions -->
-      <div id="adminHeaderActions" class="flex flex-wrap items-center gap-2">
-        <button onclick="openSheetSetupModal()" id="syncStatusBadge"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="syncStatusText">Connected</span>
+      <!-- Actions -->
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <!-- Live Sync Status Pill -->
+        <button onclick="manualSyncNow()" title="Click to force sync with Google Sheet" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 border border-slate-700/70 hover:border-slate-600 transition">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="syncStatusText" class="text-slate-300 hidden md:inline">Connecting...</span>
         </button>
 
-        <button onclick="syncWithGoogleSheets(true)" title="Sync Now"
-          class="p-2 rounded-xl text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition active:scale-95">
-          <i id="syncSpinIcon" class="ph-bold ph-arrows-clockwise text-base"></i>
-        </button>
+        <!-- Admin-Only Controls -->
+        <div id="adminHeaderControls" class="flex items-center gap-2">
+          <button onclick="copySellerLink()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/25 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span class="hidden sm:inline">Seller Link</span>
+          </button>
 
-        <button onclick="openPaymentUploadModal()" title="Month-End Seller Payout & Receipt"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition active:scale-95">
-          <i class="ph-bold ph-receipt text-base"></i>
-          <span>Seller Payout</span>
-        </button>
+          <button onclick="openCatalogModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700/80 transition hidden sm:flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span>Price List</span>
+          </button>
 
-        <button onclick="copySellerShareLink()" title="Copy Seller Dispatch Link"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 transition active:scale-95">
-          <i class="ph-bold ph-share-network text-base"></i>
-          <span>Seller Link</span>
-        </button>
+          <button onclick="openSyncModal()" class="p-1.5 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-700 transition" title="Google Sheet URL Setup">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
 
-        <button onclick="openCatalogModal()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 transition active:scale-95">
-          <i class="ph-bold ph-package text-sky-400 text-base"></i>
-          <span>Catalog</span>
-        </button>
-
-        <button onclick="exportCSV()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 transition active:scale-95">
-          <i class="ph-bold ph-file-csv text-amber-400 text-base"></i>
-          <span>CSV</span>
-        </button>
-
-        <button onclick="openOrderModal()"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-500/25 transition active:scale-95">
-          <i class="ph-bold ph-plus text-base"></i>
-          <span>New Order</span>
-        </button>
+          <button onclick="openOrderModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>New Order</span>
+          </button>
+        </div>
       </div>
-
-      <!-- Seller Header Actions (Shown ONLY in ?role=seller) -->
-      <div id="sellerHeaderActions" class="hidden items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Live Sheet Sync</span>
-        </span>
-        <button onclick="syncWithGoogleSheets(true)"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 transition active:scale-95">
-          <i id="sellerSyncSpinIcon" class="ph-bold ph-arrows-clockwise text-sm"></i>
-          <span>Refresh</span>
-        </button>
-      </div>
-
     </div>
   </header>
 
-  <!-- ========================================================= -->
-  <!-- MAIN CONTENT CONTAINER                                    -->
-  <!-- ========================================================= -->
+  <!-- MAIN CONTENT -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- ========================================================= -->
-    <!-- ADMIN KPI SUMMARY CARDS (ADMIN ONLY)                      -->
-    <!-- ========================================================= -->
-    <section id="adminKpiSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
+    <!-- SELLER-ONLY PAYOUT & RECEIPT SECTION -->
+    <section id="sellerPayoutBar" class="hidden glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
         <div>
-          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Orders</span>
-          <div id="kpiTotalOrders" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">0</div>
-          <p id="kpiDeliveredCount" class="text-xs text-emerald-400 mt-1.5 flex items-center gap-1">
-            <i class="ph-fill ph-check-circle"></i> <span>0 Delivered</span>
-          </p>
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Payable Balance (Delivered)</span>
+          <span id="sellerPayableAmount" class="text-xl sm:text-2xl font-extrabold font-mono text-emerald-400">Rs. 0</span>
         </div>
-        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400">
-          <i class="ph-duotone ph-shopping-bag-open text-2xl"></i>
+        <div class="h-8 w-px bg-slate-800 hidden sm:block"></div>
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">In-Transit Profit</span>
+          <span id="sellerInTransitAmount" class="text-sm font-bold font-mono text-amber-300">Rs. 0</span>
+        </div>
+        <div class="h-8 w-px bg-slate-800 hidden sm:block"></div>
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Total Paid Out</span>
+          <span id="sellerTotalPaidAmount" class="text-sm font-bold font-mono text-slate-300">Rs. 0</span>
         </div>
       </div>
-
-      <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
-        <div>
-          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total COD Revenue</span>
-          <div id="kpiTotalRevenue" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">Rs. 0</div>
-          <p id="kpiDeliveryCollected" class="text-xs text-slate-400 mt-1.5">Incl. Rs. 0 delivery</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
-          <i class="ph-duotone ph-currency-circle-dollar text-2xl"></i>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
-        <div>
-          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Supplier Cost</span>
-          <div id="kpiTotalCost" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-300 mt-1">Rs. 0</div>
-          <p class="text-xs text-slate-400 mt-1.5">PC Verse LK Wholesale</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
-          <i class="ph-duotone ph-receipt text-2xl"></i>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-5 flex items-start justify-between relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl"></div>
-        <div>
-          <span class="text-xs font-medium text-emerald-300 uppercase tracking-wider">Net Profit</span>
-          <div id="kpiTotalProfit" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400 mt-1">Rs. 0</div>
-          <p id="kpiProfitMargin" class="text-xs text-emerald-300/80 mt-1.5">0% avg margin</p>
-        </div>
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-          <i class="ph-duotone ph-trend-up text-2xl"></i>
-        </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openPayoutModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Payout &amp; Receipts (<span id="sellerReceiptCount">0</span>)</span>
+        </button>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SLEEK SELLER PAYOUT & RECEIPT BAR (SELLER PORTAL ONLY)    -->
-    <!-- ========================================================= -->
-    <section id="sellerPaymentSection" class="hidden glass-card rounded-2xl p-4 sm:p-5 border border-white/10 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-emerald-950/30">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        
-        <!-- Left: Month Selector & Title -->
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-            <i class="ph-duotone ph-wallet text-xl"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="font-display font-bold text-sm sm:text-base text-white">Payout Summary</h2>
-              <span id="paymentStatusBadge" class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                Pending
-              </span>
-            </div>
-            <p id="payPeriodRangeText" class="text-[11px] text-slate-400 mt-0.5">01 Dec 2026 – 31 Dec 2026</p>
-          </div>
-
-          <select id="paymentPeriodSelect" onchange="renderPaymentSection()"
-            class="ml-auto sm:ml-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-emerald-400 transition cursor-pointer">
-            <option value="2026-12" class="bg-slate-900">Dec 2026</option>
-            <option value="2026-11" class="bg-slate-900">Nov 2026</option>
-            <option value="2027-01" class="bg-slate-900">Jan 2027</option>
-            <option value="ALL" class="bg-slate-900">All Time</option>
-          </select>
+    <!-- ADMIN-ONLY KPI SUMMARY CARDS -->
+    <section id="adminKpiSection" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Total Orders</span>
+          <span class="p-1.5 rounded-lg bg-sky-500/10 text-sky-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </span>
         </div>
+        <div id="kpiTotalOrders" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono text-white">0</div>
+        <p id="kpiDeliveredSub" class="mt-1 text-[11px] text-slate-400">0 Delivered &bull; 0 Pending</p>
+      </div>
 
-        <!-- Middle: Clean Inline Stats -->
-        <div class="flex flex-wrap items-center gap-5 sm:gap-7 border-t lg:border-t-0 pt-3 lg:pt-0 border-white/10">
-          <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">In-Transit</span>
-            <div class="flex items-baseline gap-1.5 mt-0.5">
-              <span id="payPendingProfitText" class="font-display font-bold text-sm sm:text-base text-amber-300">Rs. 0</span>
-              <span id="payPendingOrdersCount" class="text-[11px] text-slate-500">(0)</span>
-            </div>
-          </div>
-
-          <div class="h-7 w-px bg-white/10 hidden sm:block"></div>
-
-          <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 block">Delivered Payable</span>
-            <div class="flex items-baseline gap-1.5 mt-0.5">
-              <span id="payDeliveredProfitText" class="font-display font-extrabold text-lg sm:text-xl text-emerald-400">Rs. 0</span>
-              <span id="payDeliveredOrdersCount" class="text-[11px] text-emerald-300/70">(0 delivered)</span>
-            </div>
-          </div>
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Total COD Revenue</span>
+          <span class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </span>
         </div>
+        <div id="kpiTotalCod" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono text-white">Rs. 0</div>
+        <p class="mt-1 text-[11px] text-slate-400">Includes delivery charges</p>
+      </div>
 
-        <!-- Right: Compact Receipt Action -->
-        <div class="flex items-center justify-between sm:justify-end gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-white/10">
-          <span id="payReceiptInfoText" class="text-[11px] text-slate-400">No receipt yet</span>
-          <button id="viewReceiptBtn" onclick="openReceiptPreviewModal()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5 shrink-0">
-            <i class="ph-bold ph-receipt text-sm"></i>
-            <span>View Receipt</span>
-          </button>
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Total Net Profit</span>
+          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </span>
         </div>
+        <div id="kpiTotalProfit" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">Rs. 0</div>
+        <p id="kpiPayableSub" class="mt-1 text-[11px] text-emerald-300/80">Unpaid Delivered: Rs. 0</p>
+      </div>
 
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-400">Avg. Margin / Order</span>
+          <span class="p-1.5 rounded-lg bg-amber-500/10 text-amber-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </span>
+        </div>
+        <div id="kpiAvgMargin" class="mt-2 text-2xl sm:text-3xl font-extrabold font-mono text-amber-300">Rs. 0</div>
+        <p id="kpiAvgPct" class="mt-1 text-[11px] text-slate-400">0% net margin</p>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SEARCH & FILTER TOOLBAR                                   -->
-    <!-- ========================================================= -->
-    <section class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+    <!-- SEARCH & FILTER BAR -->
+    <section class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <div class="relative flex-1">
-        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-        <input type="text" id="searchInput" oninput="renderOrders()"
-          placeholder="Search customer, city, phone, item, or tracking #..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 transition" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="searchInput" type="text" oninput="renderOrdersTable()" placeholder="Search customer, phone, city, tracking ID, or item..." class="glass-input w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm" />
       </div>
 
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
-        <button onclick="setStatusFilter('ALL')" data-filter="ALL"
-          class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition whitespace-nowrap">
-          All Orders
-        </button>
-        <button onclick="setStatusFilter('Pending')" data-filter="Pending"
-          class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition whitespace-nowrap">
-          Pending
-        </button>
-        <button onclick="setStatusFilter('Dispatched')" data-filter="Dispatched"
-          class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition whitespace-nowrap">
-          Dispatched
-        </button>
-        <button onclick="setStatusFilter('Delivered')" data-filter="Delivered"
-          class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition whitespace-nowrap">
-          Delivered
-        </button>
-        <button onclick="setStatusFilter('Returned')" data-filter="Returned"
-          class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition whitespace-nowrap">
-          Returned
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <select id="statusFilter" onchange="renderOrdersTable()" class="glass-input px-3 py-2 rounded-xl text-xs font-medium">
+          <option value="ALL">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Dispatched">Dispatched</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Returned">Returned</option>
+        </select>
+
+        <button id="exportCsvBtn" onclick="exportToCSV()" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition whitespace-nowrap flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Export CSV</span>
         </button>
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- ORDERS DATA TABLE                                         -->
-    <!-- ========================================================= -->
-    <section class="glass-card rounded-2xl overflow-hidden">
+    <!-- ORDERS TABLE -->
+    <section class="glass-card rounded-2xl overflow-hidden border border-slate-800/90">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-white/10 bg-white/[0.03] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <tr class="border-b border-slate-800 bg-slate-900/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <th class="py-3.5 px-4">#</th>
               <th class="py-3.5 px-4">Tracking &amp; Status</th>
               <th class="py-3.5 px-4">Customer &amp; Delivery Address</th>
               <th class="py-3.5 px-4">Item &amp; Variant</th>
-              <th class="admin-only-col py-3.5 px-4 text-right">Cost</th>
-              <th class="admin-only-col py-3.5 px-4 text-right">Price + Del</th>
-              <th class="admin-only-col py-3.5 px-4 text-right">Total</th>
-              <th class="admin-only-col py-3.5 px-4 text-right">Profit</th>
-              <th class="admin-only-col py-3.5 px-4 text-center">Actions</th>
+              <th class="py-3.5 px-4 text-right admin-only-col">Cost</th>
+              <th class="py-3.5 px-4 text-right admin-only-col">Price + Del</th>
+              <th class="py-3.5 px-4 text-right admin-only-col">Total</th>
+              <th class="py-3.5 px-4 text-right admin-only-col">Profit</th>
+              <th class="py-3.5 px-4 text-right admin-only-col">Actions</th>
             </tr>
           </thead>
-          <tbody id="ordersTableBody" class="divide-y divide-white/5 text-sm">
-            <!-- Populated dynamically via JS -->
+          <tbody id="ordersTableBody" class="divide-y divide-slate-800/60 text-xs sm:text-sm">
+            <!-- Populated via JS -->
           </tbody>
         </table>
       </div>
-
-      <div id="emptyState" class="hidden py-14 px-6 text-center">
-        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 mx-auto mb-3">
-          <i class="ph-duotone ph-package text-3xl"></i>
-        </div>
-        <h3 class="font-display font-bold text-base text-white">No matching orders found</h3>
-        <p class="text-xs text-slate-400 mt-1">Click "+ New Order" or refresh to sync with Google Sheets.</p>
+      <div id="emptyState" class="hidden py-12 text-center">
+        <p class="text-slate-400 text-sm">No matching orders found.</p>
       </div>
     </section>
 
   </main>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 1: ADD / EDIT ORDER MODAL (ADMIN ONLY)              -->
-  <!-- ========================================================= -->
-  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-    <div class="glass-card rounded-2xl w-full max-w-2xl border border-white/15 shadow-2xl overflow-hidden my-auto">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-            <i class="ph-bold ph-plus-circle text-lg"></i>
-          </div>
-          <h2 id="modalTitle" class="font-display font-bold text-lg text-white">Add New Order</h2>
-        </div>
-        <button onclick="closeOrderModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <i class="ph-bold ph-x text-lg"></i>
+  <!-- NEW / EDIT ORDER MODAL (ADMIN ONLY) -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-2xl rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <h3 id="modalTitle" class="text-base font-bold text-white">Add New Order</h3>
+        <button onclick="closeOrderModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+      <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="editOrderId" />
 
-        <!-- Catalog Product Auto-Lookup -->
-        <div class="p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/25 space-y-3">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-semibold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-              <i class="ph-bold ph-sparkle"></i> Quick Select from PC Verse LK Price List
-            </label>
-            <span id="selectedStockBadge" class="text-[11px] font-medium text-slate-400">Auto-fills Item Cost</span>
+        <!-- Catalog Quick-Pick -->
+        <div class="p-3.5 rounded-xl bg-sky-500/5 border border-sky-500/20 space-y-2.5">
+          <label class="block text-xs font-semibold text-sky-300">Quick Select Product (Dec 2026 Price List)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="catalogCategorySelect" onchange="populateCatalogItems()" class="glass-input px-3 py-2 rounded-lg text-xs">
+              <option value="ALL">All Categories</option>
+            </select>
+            <select id="catalogItemSelect" onchange="applyCatalogSelection()" class="glass-input px-3 py-2 rounded-lg text-xs">
+              <option value="">-- Choose Product to Auto-Fill Cost --</option>
+            </select>
           </div>
-          <select id="catalogSelect" onchange="handleCatalogSelect()"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400">
-            <option value="">-- Choose a product from Dec 2026 Price List (or type custom below) --</option>
-          </select>
         </div>
 
         <!-- Customer Details -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Customer Name *</label>
-            <input type="text" id="inpName" required placeholder="e.g. D.S. Jayathilaka"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1">Customer Name *</label>
+            <input id="fName" type="text" required placeholder="e.g., D. S. Jayathilaka" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">City / Nearest City *</label>
-            <input type="text" id="inpCity" required placeholder="e.g. Anuradhapura"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Delivery Address *</label>
-            <input type="text" id="inpAddress" required placeholder="House No, Street, Town"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Phone Number 1 *</label>
-            <input type="tel" id="inpPhone1" required placeholder="0771234567"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Phone Number 2 (Optional)</label>
-            <input type="tel" id="inpPhone2" placeholder="Optional backup number"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1">City / Nearest City *</label>
+            <input id="fCity" type="text" required placeholder="e.g., Anuradhapura" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm" />
           </div>
         </div>
 
-        <!-- Item & Pricing Breakdown -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Color &amp; Item (Sheet Col J) *</label>
-            <input type="text" id="inpColorItem" required placeholder="e.g. T350 White"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-amber-300 mb-1.5">Item Cost (Rs.) *</label>
-            <input type="number" id="inpItemCost" required min="0" step="1" oninput="recalcFormTotals()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm font-semibold text-amber-200 focus:outline-none focus:border-amber-400" />
-          </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Delivery Address *</label>
+          <input id="fAddress" type="text" required placeholder="Full street address..." class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm" />
+        </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Selling Price (Rs.) *</label>
-            <input type="number" id="inpPrice" required min="0" step="1" value="2490" oninput="recalcFormTotals()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm font-semibold text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1">Phone Number 1 *</label>
+            <input id="fPhone1" type="text" required placeholder="07X XXXXXXX" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Delivery Charge (Rs.) *</label>
-            <input type="number" id="inpDelivery" required min="0" step="1" value="450" oninput="recalcFormTotals()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">- Discount (Rs.)</label>
-            <input type="number" id="inpDiscount" min="0" step="1" value="0" oninput="recalcFormTotals()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1">Phone Number 2 (Optional)</label>
+            <input id="fPhone2" type="text" placeholder="Optional backup phone" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono" />
           </div>
         </div>
 
-        <!-- Live Calculation Banner -->
-        <div class="rounded-xl bg-white/[0.04] border border-white/10 p-4 flex flex-wrap items-center justify-between gap-4">
+        <!-- Product & Pricing -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <span class="text-xs text-slate-400 block">Customer COD Total</span>
-            <span id="calcTotalDisplay" class="font-display font-extrabold text-xl text-white">Rs. 2,940</span>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Color &amp; Item *</label>
+            <input id="fColorItem" type="text" required placeholder="e.g., T350 White" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm" />
           </div>
-          <div class="text-right">
-            <span class="text-xs text-emerald-300 block">Estimated Net Profit</span>
-            <span id="calcProfitDisplay" class="font-display font-extrabold text-xl text-emerald-400">Rs. 650</span>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Supplier Item Cost (Rs.) *</label>
+            <input id="fItemCost" type="number" required min="0" step="1" oninput="recalcModalPreview()" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Selling Price (Rs.) *</label>
+            <input id="fPrice" type="number" required min="0" step="1" oninput="recalcModalPreview()" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Delivery (Rs.)</label>
+            <input id="fDelivery" type="number" value="450" min="0" step="1" oninput="recalcModalPreview()" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Discount (Rs.)</label>
+            <input id="fDiscount" type="number" value="0" min="0" step="1" oninput="recalcModalPreview()" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono" />
+          </div>
+        </div>
+
+        <!-- Live Calculation Strip -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between text-xs font-mono">
+          <div>
+            <span class="text-slate-400">Customer COD Total:</span>
+            <span id="previewTotal" class="ml-1.5 font-bold text-white text-sm">Rs. 0</span>
+          </div>
+          <div>
+            <span class="text-slate-400">Net Profit:</span>
+            <span id="previewProfit" class="ml-1.5 font-bold text-emerald-400 text-sm">Rs. 0</span>
           </div>
         </div>
 
         <!-- Tracking, Status & Note -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Tracking Number</label>
-            <input type="text" id="inpTracking" placeholder="e.g. BF044855"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white uppercase focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1">Tracking Number</label>
+            <input id="fTracking" type="text" placeholder="e.g., BF044855" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm font-mono uppercase" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Order Status</label>
-            <select id="inpStatus"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400">
+            <label class="block text-xs font-medium text-slate-300 mb-1">Order Status</label>
+            <select id="fStatus" class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm">
               <option value="Pending">Pending</option>
               <option value="Dispatched">Dispatched</option>
               <option value="Delivered">Delivered</option>
@@ -442,542 +361,662 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Note (Optional)</label>
-            <input type="text" id="inpNote" placeholder="Courier / customer note"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs font-medium text-slate-300 mb-1">Note</label>
+            <input id="fNote" type="text" placeholder="Optional note..." class="glass-input w-full px-3 py-2 rounded-lg text-xs sm:text-sm" />
           </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
-          <button type="button" onclick="closeOrderModal()"
-            class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 transition">
-            Cancel
-          </button>
-          <button type="submit" id="saveOrderBtn"
-            class="px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-500/25 transition">
-            Save Order
-          </button>
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-800">
+          <button type="button" onclick="closeOrderModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Cancel</button>
+          <button type="submit" id="saveOrderBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/20 transition">Save &amp; Sync Order</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 2: ADMIN SELLER PAYOUT & RECEIPT UPLOAD MODAL       -->
-  <!-- ========================================================= -->
-  <div id="paymentUploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-    <div class="glass-card rounded-2xl w-full max-w-lg border border-white/15 shadow-2xl overflow-hidden my-auto">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-            <i class="ph-bold ph-receipt text-lg"></i>
-          </div>
-          <h2 class="font-display font-bold text-lg text-white">Seller Month-End Payout</h2>
+  <!-- SELLER PAYOUT & RECEIPT MODAL -->
+  <div id="payoutModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-xl rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div>
+          <h3 class="text-base font-bold text-white">Seller Payout Settlement (Shyamal)</h3>
+          <p class="text-[11px] text-slate-400">Cumulative delivered profit resets to Rs. 0 when marked Paid</p>
         </div>
-        <button onclick="closePaymentUploadModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <i class="ph-bold ph-x text-lg"></i>
+        <button onclick="closePayoutModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <form onsubmit="handlePaymentSave(event)" class="p-6 space-y-4">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Payout Month</label>
-            <select id="payModalPeriod" onchange="onPayModalPeriodChange()"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm font-semibold text-white focus:outline-none focus:border-emerald-400">
-              <option value="2026-12">December 2026</option>
-              <option value="2026-11">November 2026</option>
-              <option value="2027-01">January 2027</option>
-            </select>
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <!-- Summary Strip -->
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+            <span class="text-[10px] uppercase text-emerald-300 font-semibold block">Payable Now</span>
+            <span id="modalPayableAmt" class="text-base sm:text-lg font-extrabold font-mono text-emerald-400">Rs. 0</span>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+            <span class="text-[10px] uppercase text-amber-300 font-semibold block">In-Transit</span>
+            <span id="modalInTransitAmt" class="text-base sm:text-lg font-extrabold font-mono text-amber-300">Rs. 0</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+            <span class="text-[10px] uppercase text-slate-400 font-semibold block">Total Paid</span>
+            <span id="modalTotalPaidAmt" class="text-base sm:text-lg font-extrabold font-mono text-white">Rs. 0</span>
+          </div>
+        </div>
+
+        <!-- Mark Paid Form (Seller Payout Section) -->
+        <div id="markPaidForm" class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Settle Current Payable Balance</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Payout Amount (Rs.)</label>
+              <input id="payAmountInput" type="number" min="0" class="glass-input w-full px-3 py-2 rounded-lg text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Payment Note / Ref</label>
+              <input id="payNoteInput" type="text" placeholder="e.g., Commercial Bank Transfer" class="glass-input w-full px-3 py-2 rounded-lg text-xs" />
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Paid Amount (Rs.) *</label>
-            <input type="number" id="payModalAmount" required min="0" step="1"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm font-bold text-emerald-300 focus:outline-none focus:border-emerald-400" />
+            <label class="block text-xs text-slate-400 mb-1">Upload Payment Receipt (Optional Image)</label>
+            <input id="payReceiptFile" type="file" accept="image/*" onchange="handleReceiptUpload(event)" class="text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30" />
+            <p id="receiptUploadStatus" class="text-[11px] text-emerald-400 mt-1 hidden">Receipt attached and ready!</p>
           </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Status</label>
-            <select id="payModalStatus"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400">
-              <option value="Paid">Paid</option>
-              <option value="Pending">Pending</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Paid Date</label>
-            <input type="date" id="payModalDate"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Upload Bank Slip / Receipt Image</label>
-          <input type="file" id="payReceiptFileInput" accept="image/*" onchange="handleReceiptFileSelect(event)"
-            class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/20 file:text-emerald-300 hover:file:bg-emerald-500/30 cursor-pointer" />
-          <div id="payUploadPreviewBox" class="hidden mt-3 rounded-xl overflow-hidden border border-white/15 bg-slate-950 p-2">
-            <img id="payUploadPreviewImg" src="" alt="Receipt Preview" class="max-h-40 mx-auto rounded-lg object-contain" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Note (Optional)</label>
-          <input type="text" id="payModalNote" placeholder="e.g. Commercial Bank transfer ref #1234"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
-          <button type="button" onclick="closePaymentUploadModal()"
-            class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 transition">
-            Cancel
-          </button>
-          <button type="submit" id="savePaymentBtn"
-            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition">
-            Save &amp; Sync Receipt
+          <button onclick="submitMarkPaid()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition">
+            Mark Paid &amp; Reset Payable Balance
           </button>
         </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 3: RECEIPT VIEWER MODAL (SELLER & ADMIN)            -->
-  <!-- ========================================================= -->
-  <div id="receiptPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl w-full max-w-lg border border-white/15 shadow-2xl overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between">
-        <h3 class="font-display font-bold text-base text-white">Payout Receipt</h3>
-        <button onclick="closeReceiptPreviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
-      </div>
-      <div class="p-5 text-center space-y-4">
-        <img id="modalReceiptImg" src="" alt="Payout Receipt" class="max-h-[65vh] mx-auto rounded-xl border border-white/10 object-contain" />
-        <p id="modalReceiptMeta" class="text-xs text-slate-400"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 4: PRODUCT CATALOG MODAL                            -->
-  <!-- ========================================================= -->
-  <div id="catalogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl w-full max-w-3xl border border-white/15 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-        <div>
-          <h2 class="font-display font-bold text-lg text-white">PC Verse LK — Price List (Dec 2026)</h2>
-          <p class="text-xs text-slate-400">Wholesale supplier cost reference</p>
-        </div>
-        <button onclick="closeCatalogModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
-      </div>
-      <div class="p-6 max-h-[75vh] overflow-y-auto">
-        <input type="text" id="catalogSearch" oninput="renderCatalogList()" placeholder="Filter products..."
-          class="w-full mb-4 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400" />
-        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 5: GOOGLE SHEETS SYNC SETUP MODAL                   -->
-  <!-- ========================================================= -->
-  <div id="sheetSetupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl w-full max-w-lg border border-white/15 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-        <h2 class="font-display font-bold text-lg text-white">Google Sheets Sync Setup</h2>
-        <button onclick="closeSheetSetupModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
-      </div>
-      <div class="p-6 space-y-4">
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Paste your Google Apps Script Web App URL below to sync orders and seller updates in real time.
-        </p>
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Web App URL</label>
-          <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400" />
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button onclick="closeSheetSetupModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10">
-            Cancel
-          </button>
-          <button onclick="saveSyncUrl()" class="px-5 py-2 rounded-xl text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300">
-            Save &amp; Sync
-          </button>
+        <!-- Payment History List -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Settlement History &amp; Receipts</h4>
+          <div id="payoutHistoryList" class="space-y-2 max-h-56 overflow-y-auto">
+            <!-- Populated via JS -->
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- TOAST NOTIFICATION                                        -->
-  <!-- ========================================================= -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-medium text-white shadow-2xl">
-    <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+  <!-- PRODUCT CATALOG MODAL -->
+  <div id="catalogModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-3xl rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <div>
+          <h3 class="text-base font-bold text-white">PC Verse LK — December 2026 Price List</h3>
+          <p class="text-[11px] text-slate-400">Wholesale supplier cost catalog</p>
+        </div>
+        <button onclick="closeCatalogModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 border-b border-slate-800">
+        <input id="catalogSearchInput" type="text" oninput="renderCatalogTable()" placeholder="Search catalog products..." class="glass-input w-full px-3.5 py-2 rounded-xl text-xs" />
+      </div>
+      <div class="overflow-y-auto flex-1">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-900/80 text-slate-400 uppercase text-[10px] sticky top-0">
+            <tr>
+              <th class="py-2.5 px-4">Category</th>
+              <th class="py-2.5 px-4">Product</th>
+              <th class="py-2.5 px-4">Specs / Warranty</th>
+              <th class="py-2.5 px-4 text-right">Wholesale Cost</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE SHEET SYNC SETTINGS MODAL -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+        <h3 class="text-base font-bold text-white">Google Apps Script Live Sync Setup</h3>
+        <button onclick="closeSyncModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1.5">Apps Script Web App URL</label>
+          <input id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="glass-input w-full px-3 py-2.5 rounded-xl font-mono text-xs" />
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button onclick="resetDefaultSyncUrl()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium">Reset Default URL</button>
+          <button onclick="saveSyncUrl()" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold">Save &amp; Sync Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-sky-500/40 text-xs font-semibold text-white shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
     <span id="toastMsg">Saved!</span>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
-  <!-- ========================================================= -->
   <script>
-    // 1. DEFAULT GOOGLE APPS SCRIPT URL (PRE-CONFIGURED)
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhPxw3kEq0RoB0cc0sSKNn6mAMPHT7JAyNgaYkPrkYO8-2DPG-_AAm3B80YERtZ7FFMg/exec";
-    const STORAGE_KEY_URL = 'pc_verse_apps_script_url_v1';
-    const STORAGE_KEY_ORDERS = 'pc_verse_orders_cache_v1';
-    const STORAGE_KEY_PAYMENTS = 'pc_verse_payments_cache_v1';
+    // =========================================================================
+    // 1. CONFIGURATION & PRODUCT CATALOG (DECEMBER 2026 PRICE LIST)
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhPxw3kEq0RoB0cc0sSKNn6mAMPHT7JAyNgaYkPrkYO8-2DPG-_AAm3B80YERtZ7FFMg/exec";
+    const STORAGE_KEY_ORDERS = "pcverse_orders_v3";
+    const STORAGE_KEY_PAYMENTS = "pcverse_payments_v3";
+    const STORAGE_KEY_URL = "pcverse_script_url_v3";
 
-    // Check role from URL (?role=seller)
     const urlParams = new URLSearchParams(window.location.search);
-    const IS_SELLER_MODE = (urlParams.get('role') || '').toLowerCase() === 'seller';
+    const IS_SELLER_MODE = urlParams.get('role') === 'seller';
+    if (urlParams.get('api')) {
+      localStorage.setItem(STORAGE_KEY_URL, urlParams.get('api'));
+    }
 
-    // 2. DECEMBER 2026 PRODUCT CATALOG
     const PRODUCT_CATALOG = [
-      { category: "Mouse (Wired)", name: "Bajeal D3 (Black)", cost: 360, stock: true },
-      { category: "Mouse (Wired)", name: "Bajeal X1 (White)", cost: 360, stock: true },
-      { category: "Mouse (Wired)", name: "Bajeal D11", cost: 560, stock: true },
-      { category: "Mouse (Wired)", name: "Bajeal G5", cost: 950, stock: true },
-      { category: "Mouse (Wired)", name: "Bajeal G8", cost: 1150, stock: true },
-      { category: "Mouse (Wired)", name: "T-Wolf V1", cost: 450, stock: true },
-      { category: "Mouse (Wired)", name: "T-Wolf G560", cost: 920, stock: true },
-      { category: "Mouse (Wired)", name: "T-Wolf M1", cost: 1130, stock: true },
-      { category: "Mouse (Wired)", name: "T-Wolf V6", cost: 0, stock: false },
-      { category: "Mouse (Wired)", name: "T-Wolf V7", cost: 0, stock: false },
-      { category: "Mouse (Wired)", name: "T-Wolf V9", cost: 0, stock: false },
-      { category: "Wireless Mouse", name: "Bajeal M500 Wireless", cost: 1470, stock: true },
-      { category: "Wireless Mouse", name: "2.4G / Bluetooth Wireless Mouse", cost: 720, stock: true },
-      { category: "Keyboards", name: "Bajeal K1800", cost: 870, stock: true },
-      { category: "Keyboards", name: "Bajeal K35 (Black / White)", cost: 1450, stock: true },
-      { category: "Keyboards", name: "T-Wolf T16 RGB", cost: 2280, stock: true },
-      { category: "Keyboards", name: "T-Wolf T80 Round", cost: 2190, stock: true },
-      { category: "Keyboards", name: "Bajeal K1000 Mini", cost: 960, stock: true },
-      { category: "Keyboards", name: "Bajeal K100 Mechanical", cost: 0, stock: false },
-      { category: "Combo Pack", name: "Bajeal T350 Keyboard + Mouse", cost: 1840, stock: true },
-      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 400x900 World Map", cost: 2170, stock: true },
-      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 400x900 Black", cost: 2070, stock: true },
-      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 300x800 World Map", cost: 1790, stock: true },
-      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 300x800 Black", cost: 1690, stock: true },
-      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 250x350", cost: 1190, stock: true },
-      { category: "Speakers", name: "D02A USB Speaker", cost: 590, stock: true },
-      { category: "Speakers", name: "X2 USB RGB Speaker", cost: 1445, stock: true },
-      { category: "Speakers", name: "Leerfei YSD 1046 RGB Speaker", cost: 1230, stock: true },
-      { category: "Speakers", name: "D008 USB Speaker", cost: 910, stock: true },
-      { category: "Storage & Enclosures", name: "Plastic HDD Caddy", cost: 410, stock: true },
-      { category: "Storage & Enclosures", name: "Semi HDD Caddy", cost: 430, stock: true },
-      { category: "Storage & Enclosures", name: "Steel HDD Caddy", cost: 460, stock: true },
-      { category: "Storage & Enclosures", name: "HDD/SSD Enclosure USB 3.0", cost: 760, stock: true },
-      { category: "Storage & Enclosures", name: "Clear HDD/SSD Enclosure USB 3.0", cost: 870, stock: true },
-      { category: "Storage & Enclosures", name: "HDD/SSD Enclosure Type-C", cost: 980, stock: true },
-      { category: "Storage & Enclosures", name: "Clear HDD/SSD Enclosure Type-C", cost: 1280, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 1.5m Normal", cost: 180, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 1.5m Braided", cost: 240, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 3m Normal", cost: 290, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 3m Braided", cost: 320, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 1.5m 4K Ferrite", cost: 420, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 3m 4K Ferrite", cost: 580, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 1.5m 8K 120Hz", cost: 680, stock: true },
-      { category: "Cables & Adapters", name: "HDMI 3m 8K 120Hz", cost: 940, stock: true },
-      { category: "Other Accessories", name: "Thermal Paste 1g", cost: 45, stock: true },
-      { category: "Other Accessories", name: "Thermal Paste Grey HM-501 (30g)", cost: 110, stock: true },
-      { category: "Other Accessories", name: "Thermal Paste Grey HY-510 (30g)", cost: 150, stock: true },
-      { category: "Other Accessories", name: "Thermal Paste Gold (30g)", cost: 280, stock: true },
-      { category: "Other Accessories", name: "Car Bluetooth Receiver B350", cost: 340, stock: true },
-      { category: "Other Accessories", name: "Car Bluetooth Receiver B450", cost: 360, stock: true },
-      { category: "Other Accessories", name: "Car Bluetooth Receiver X6", cost: 410, stock: true },
-      { category: "Other Accessories", name: "USB Bluetooth Dongle", cost: 330, stock: true },
-      { category: "Other Accessories", name: "Vehicle Reverse Camera 12 LED", cost: 1310, stock: true },
-      { category: "Other Accessories", name: "Laptop Keyboard Cover", cost: 80, stock: true },
-      { category: "Other Accessories", name: "USB Wi-Fi Adapter 300Mbps", cost: 510, stock: true },
-      { category: "Other Accessories", name: "USB Wi-Fi Adapter 600Mbps", cost: 1250, stock: true }
+      // Mouse (Wired)
+      { category: "Mouse (Wired)", name: "Bajeal D3 (Black)", specs: "RGB light pattern, 1.5m cable, 3m warranty", cost: 360, stock: true },
+      { category: "Mouse (Wired)", name: "Bajeal X1 (White)", specs: "RGB light pattern, 1.5m cable, 3m warranty", cost: 360, stock: true },
+      { category: "Mouse (Wired)", name: "Bajeal D11", specs: "RGB light, DPI adjustable, 1.5m cable, 3m warranty", cost: 560, stock: true },
+      { category: "Mouse (Wired)", name: "Bajeal G5", specs: "RGB, DPI 4 steps, Side buttons, 1.5m, 3m warranty", cost: 950, stock: true },
+      { category: "Mouse (Wired)", name: "Bajeal G8", specs: "RGB, DPI adjustable, Side buttons 6 keys, 1.5m", cost: 1150, stock: true },
+      { category: "Mouse (Wired)", name: "T-Wolf V1", specs: "RGB breathing light, 1.5m cable, 6m warranty", cost: 450, stock: true },
+      { category: "Mouse (Wired)", name: "T-Wolf G560", specs: "RGB light, Side buttons, 1.5m cable, 6m warranty", cost: 920, stock: true },
+      { category: "Mouse (Wired)", name: "T-Wolf M1", specs: "RGB light, Side buttons 7 keys, 1.5m, 6m warranty", cost: 1130, stock: true },
+      { category: "Mouse (Wired)", name: "T-Wolf V6", specs: "Macro programming, Max DPI 6400, 6m warranty", cost: 0, stock: false },
+      { category: "Mouse (Wired)", name: "T-Wolf V7", specs: "Macro programming, Max DPI 6400, 6m warranty", cost: 0, stock: false },
+      { category: "Mouse (Wired)", name: "T-Wolf V9", specs: "Macro programming, Max DPI 7200, 6m warranty", cost: 0, stock: false },
+      // Wireless Mouse
+      { category: "Wireless Mouse", name: "Bajeal M500 Wireless", specs: "2.4G adapter + Bluetooth, RGB, Side buttons, DPI", cost: 1470, stock: true },
+      { category: "Wireless Mouse", name: "2.4G / Bluetooth Wireless Mouse", specs: "2.4G wireless, Bluetooth compatible", cost: 720, stock: true },
+      // Keyboards & Combo
+      { category: "Keyboards", name: "Bajeal K1800", specs: "English layout, 6-month warranty", cost: 870, stock: true },
+      { category: "Keyboards", name: "Bajeal K35 (Black)", specs: "RGB light, 6-month warranty", cost: 1450, stock: true },
+      { category: "Keyboards", name: "Bajeal K35 (White)", specs: "RGB light, 6-month warranty", cost: 1450, stock: true },
+      { category: "Keyboards", name: "T-Wolf T16", specs: "Full-size RGB keyboard, 6-month warranty", cost: 2280, stock: true },
+      { category: "Keyboards", name: "T-Wolf T80", specs: "Round buttons, RGB colours, 6-month warranty", cost: 2190, stock: true },
+      { category: "Keyboards", name: "Bajeal K1000 Mini", specs: "Low profile USB mini keyboard", cost: 960, stock: true },
+      { category: "Keyboards", name: "Bajeal K100 Mechanical", specs: "87-key mechanical, 2 extra switches, 6m warranty", cost: 0, stock: false },
+      { category: "Combo Pack", name: "Bajeal T350 Keyboard + Mouse (White)", specs: "RGB light, 6-month warranty", cost: 1840, stock: true },
+      { category: "Combo Pack", name: "Bajeal T350 Keyboard + Mouse (Black)", specs: "RGB light, 6-month warranty", cost: 1840, stock: true },
+      // Mouse Pads (RGB)
+      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 400x900x4mm (World Map)", specs: "World map design, 3-month warranty", cost: 2170, stock: true },
+      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 400x900x4mm (Black)", specs: "Black design, 3-month warranty", cost: 2070, stock: true },
+      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 300x800x4mm (World Map)", specs: "World map design, 3-month warranty", cost: 1790, stock: true },
+      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 300x800x4mm (Black)", specs: "Black design, 3-month warranty", cost: 1690, stock: true },
+      { category: "Mouse Pads (RGB)", name: "RGB Mouse Pad 250x350x4mm", specs: "3-month warranty", cost: 1190, stock: true },
+      // Speakers
+      { category: "Speakers", name: "D02A USB Speaker", specs: "USB powered speaker", cost: 590, stock: true },
+      { category: "Speakers", name: "X2 RGB Speaker", specs: "USB powered RGB speaker", cost: 1445, stock: true },
+      { category: "Speakers", name: "Leerfei YSD 1046", specs: "USB powered RGB speaker", cost: 1230, stock: true },
+      { category: "Speakers", name: "D008 USB Speaker", specs: "USB powered speaker", cost: 910, stock: true },
+      // HDD / SSD Caddy & Enclosures
+      { category: "Storage & Caddy", name: "Plastic Caddy (9.5mm/12.7mm)", specs: "Second HDD/SSD SATA caddy", cost: 410, stock: true },
+      { category: "Storage & Caddy", name: "Steel Caddy (9.0/9.5/12.7mm)", specs: "Second HDD/SSD SATA caddy", cost: 460, stock: true },
+      { category: "Storage & Caddy", name: "Semi Caddy (9.5mm/12.7mm)", specs: "Second HDD/SSD SATA caddy", cost: 430, stock: true },
+      { category: "Storage & Caddy", name: "HDD/SSD Enclosure USB 3.0", specs: "2.5-inch external enclosure", cost: 760, stock: true },
+      { category: "Storage & Caddy", name: "HDD/SSD Enclosure USB 3.1 Type-C", specs: "2.5-inch Type-C enclosure", cost: 980, stock: true },
+      { category: "Storage & Caddy", name: "Clear HDD/SSD Enclosure USB 3.0", specs: "Transparent USB 3.0 enclosure", cost: 870, stock: true },
+      { category: "Storage & Caddy", name: "Clear HDD/SSD Enclosure USB Type-C", specs: "Transparent Type-C enclosure", cost: 1280, stock: true },
+      { category: "Storage & Caddy", name: "Enclosure Cable USB-A 3.0 to Micro-USB", specs: "Replacement high-speed cable", cost: 250, stock: true },
+      { category: "Storage & Caddy", name: "USB to SATA Laptop DVD Drive Cable", specs: "External optical drive adapter", cost: 610, stock: true },
+      // HDMI Cables
+      { category: "HDMI Cables", name: "HDMI 1.5m Normal (PE bag)", specs: "Standard HDMI cable", cost: 180, stock: true },
+      { category: "HDMI Cables", name: "HDMI 1.5m Normal", specs: "Standard HDMI cable", cost: 290, stock: true },
+      { category: "HDMI Cables", name: "HDMI 3m Normal", specs: "3-meter standard HDMI cable", cost: 440, stock: true },
+      { category: "HDMI Cables", name: "HDMI 1.5m Braided", specs: "Nylon braided HDMI cable", cost: 240, stock: true },
+      { category: "HDMI Cables", name: "HDMI 3m Braided", specs: "3-meter nylon braided HDMI cable", cost: 320, stock: true },
+      { category: "HDMI Cables", name: "HDMI 1.5m 4K with Ferrite", specs: "4K shielded cable", cost: 420, stock: true },
+      { category: "HDMI Cables", name: "HDMI 3m 4K with Ferrite", specs: "3-meter 4K shielded cable", cost: 580, stock: true },
+      { category: "HDMI Cables", name: "HDMI 1.5m 8K HD2.1V (With box)", specs: "8K 120Hz with Ferrite", cost: 680, stock: true },
+      { category: "HDMI Cables", name: "HDMI 3m 8K HD2.1V (With box)", specs: "8K 120Hz with Ferrite", cost: 940, stock: true },
+      // Thermal Paste
+      { category: "Thermal Paste", name: "Thermal Paste 1g", specs: "Syringe 1g", cost: 45, stock: true },
+      { category: "Thermal Paste", name: "Grey HM-501 (30g)", specs: "Large 30g syringe", cost: 110, stock: true },
+      { category: "Thermal Paste", name: "Grey HY-510 (30g)", specs: "Large 30g syringe", cost: 150, stock: true },
+      { category: "Thermal Paste", name: "Gold Thermal Paste (30g)", specs: "High-conductivity 30g syringe", cost: 280, stock: true },
+      // Car, Bluetooth & Wi-Fi
+      { category: "Car & Bluetooth", name: "Car Bluetooth Audio Receiver B350", specs: "Built-in battery, 3.5mm AUX", cost: 340, stock: true },
+      { category: "Car & Bluetooth", name: "Car Bluetooth Audio Receiver B450", specs: "Built-in battery, 3.5mm AUX", cost: 360, stock: true },
+      { category: "Car & Bluetooth", name: "Car Bluetooth Audio Receiver X6", specs: "Bluetooth 5.0, built-in battery", cost: 410, stock: true },
+      { category: "Other Items", name: "USB Bluetooth Dongle", specs: "PC/Laptop Bluetooth adapter", cost: 330, stock: true },
+      { category: "Other Items", name: "Waterproof Vehicle Reverse Camera", specs: "12 LED night vision", cost: 1310, stock: true },
+      { category: "Other Items", name: "Laptop Keyboard Cover", specs: "12-14 inch / 15-17 inch silicone", cost: 80, stock: true },
+      { category: "USB Wi-Fi Adapters", name: "USB Wi-Fi Adapter 300Mbps", specs: "With antenna, CD", cost: 510, stock: true },
+      { category: "USB Wi-Fi Adapters", name: "USB Wi-Fi Adapter 600Mbps", specs: "Dual-band with antenna", cost: 1250, stock: true }
     ];
 
-    // 3. STATE
+    const DEFAULT_ORDERS = [
+      { id: "init-1", rowIndex: 2, tracking: "BF044855", status: "Delivered", number: 1, name: "D.s.jayathilaka", address: "Co-op life Anuradhapura 7 th lane new bustand", city: "Anuradhapura", phone1: "715441078", phone2: "", itemCost: 1840, colorItem: "T350 White", price: 2400, delivery: 475, discount: 0, total: 2875, profit: 560, note: "" },
+      { id: "init-2", rowIndex: 3, tracking: "", status: "Pending", number: 2, name: "M. M. Manazir", address: "No. 170/B/1 Kooradheniya welamboda", city: "Kandy", phone1: "772659559", phone2: "", itemCost: 1840, colorItem: "T350 black", price: 2490, delivery: 450, discount: 0, total: 2940, profit: 650, note: "" },
+      { id: "init-3", rowIndex: 4, tracking: "", status: "Pending", number: 3, name: "Ammar", address: "Wattala Cool plant", city: "wattala", phone1: "753233876", phone2: "", itemCost: 1840, colorItem: "T350 white", price: 2490, delivery: 450, discount: 0, total: 2940, profit: 650, note: "" }
+    ];
+
     let orders = [];
     let payments = [];
-    let activeFilter = 'ALL';
-    let uploadedReceiptBase64 = '';
+    let pendingReceiptBase64 = "";
 
-    // 4. INITIALIZATION
-    window.addEventListener('DOMContentLoaded', () => {
-      // Check if API URL passed via ?api=...
-      const apiParam = urlParams.get('api');
-      if (apiParam) {
-        localStorage.setItem(STORAGE_KEY_URL, apiParam);
-      } else if (!localStorage.getItem(STORAGE_KEY_URL)) {
-        localStorage.setItem(STORAGE_KEY_URL, DEFAULT_APPS_SCRIPT_URL);
-      }
-
-      // Apply Role UI Restrictions
-      if (IS_SELLER_MODE) {
-        document.getElementById('roleBadge').textContent = 'Seller Dispatch Portal';
-        document.getElementById('roleBadge').className = 'px-2 py-0.5 text-[11px] font-semibold rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30';
-        document.getElementById('headerSubtitle').textContent = 'Shyamal • Courier Tracking & Payout View';
-
-        // Remove Admin-only elements completely
-        document.getElementById('adminHeaderActions')?.remove();
-        document.getElementById('adminKpiSection')?.remove();
-        document.getElementById('orderModal')?.remove();
-        document.getElementById('paymentUploadModal')?.remove();
-        document.getElementById('catalogModal')?.remove();
-        document.getElementById('sheetSetupModal')?.remove();
-        document.querySelectorAll('.admin-only-col').forEach(el => el.remove());
-
-        // Show Seller Header & Sleek Payout Bar
-        const sellerHeader = document.getElementById('sellerHeaderActions');
-        if (sellerHeader) {
-          sellerHeader.classList.remove('hidden');
-          sellerHeader.classList.add('flex');
-        }
-        const sellerPay = document.getElementById('sellerPaymentSection');
-        if (sellerPay) {
-          sellerPay.classList.remove('hidden');
-        }
-      } else {
-        populateCatalogDropdown();
-        renderCatalogList();
-      }
-
-      // Load cached data first for instant UI
-      try {
-        const cachedOrders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || '[]');
-        const cachedPayments = JSON.parse(localStorage.getItem(STORAGE_KEY_PAYMENTS) || '[]');
-        if (cachedOrders.length > 0) orders = cachedOrders;
-        if (cachedPayments.length > 0) payments = cachedPayments;
-      } catch (e) {}
-
+    // =========================================================================
+    // 2. INITIALIZATION & ROLE ENFORCEMENT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      applyRoleUI();
+      loadLocalState();
+      populateCatalogDropdowns();
       renderAll();
-
-      // Live sync with Google Sheets
-      syncWithGoogleSheets(false);
-      setInterval(() => syncWithGoogleSheets(false), 15000);
+      fetchFromGoogleSheet();
+      setInterval(() => fetchFromGoogleSheet(true), 15000);
     });
 
-    function getSyncUrl() {
-      return localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_APPS_SCRIPT_URL;
+    function getScriptUrl() {
+      return localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_SCRIPT_URL;
     }
 
-    function formatLKR(num) {
-      return 'Rs. ' + (Number(num) || 0).toLocaleString('en-LK');
+    function applyRoleUI() {
+      const roleBadge = document.getElementById("roleBadge");
+      const adminHeaderControls = document.getElementById("adminHeaderControls");
+      const adminKpiSection = document.getElementById("adminKpiSection");
+      const sellerPayoutBar = document.getElementById("sellerPayoutBar");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+      if (IS_SELLER_MODE) {
+        roleBadge.textContent = "Seller Dispatch";
+        roleBadge.className = "text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25";
+        if (adminHeaderControls) adminHeaderControls.remove();
+        if (adminKpiSection) adminKpiSection.remove();
+        if (exportCsvBtn) exportCsvBtn.remove();
+        if (sellerPayoutBar) sellerPayoutBar.classList.remove("hidden");
+
+        document.querySelectorAll(".admin-only-col").forEach(el => el.remove());
+      }
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // 5. GOOGLE SHEETS SYNC (GET & POST)
-    async function syncWithGoogleSheets(showManualToast = false) {
-      const url = getSyncUrl();
-      if (!url) return;
-
-      const spin1 = document.getElementById('syncSpinIcon');
-      const spin2 = document.getElementById('sellerSyncSpinIcon');
-      if (spin1) spin1.classList.add('animate-spin');
-      if (spin2) spin2.classList.add('animate-spin');
+    function loadLocalState() {
+      try {
+        const savedOrders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS));
+        orders = (Array.isArray(savedOrders) && savedOrders.length > 0) ? savedOrders : [...DEFAULT_ORDERS];
+      } catch (e) {
+        orders = [...DEFAULT_ORDERS];
+      }
 
       try {
-        const fetchUrl = `${url}?mode=${IS_SELLER_MODE ? 'seller' : 'admin'}&t=${Date.now()}`;
-        const res = await fetch(fetchUrl);
-        const data = await res.json();
+        const savedPayments = JSON.parse(localStorage.getItem(STORAGE_KEY_PAYMENTS));
+        payments = Array.isArray(savedPayments) ? savedPayments : [];
+      } catch (e) {
+        payments = [];
+      }
+    }
 
-        if (data && data.ok) {
-          orders = data.orders || [];
-          payments = data.payments || [];
+    // =========================================================================
+    // 3. GOOGLE SHEETS LIVE TWO-WAY SYNC
+    // =========================================================================
+    function setSyncIndicator(state, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncStatusText");
+      if (!dot || !label) return;
+      label.textContent = text;
+      dot.className = "w-2 h-2 rounded-full " + (
+        state === "ok" ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" :
+        state === "syncing" ? "bg-sky-400 animate-ping" :
+        "bg-rose-400"
+      );
+    }
+
+    async function fetchFromGoogleSheet(silent = false) {
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl) return;
+      if (!silent) setSyncIndicator("syncing", "Syncing...");
+
+      try {
+        const mode = IS_SELLER_MODE ? "seller" : "admin";
+        const res = await fetch(`${scriptUrl}?mode=${mode}&t=${Date.now()}`);
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.orders)) {
+          orders = json.orders;
           localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
-          localStorage.setItem(STORAGE_KEY_PAYMENTS, JSON.stringify(payments));
 
-          const statusText = document.getElementById('syncStatusText');
-          if (statusText) statusText.textContent = 'Live Synced';
-
+          if (Array.isArray(json.payments)) {
+            payments = json.payments;
+            localStorage.setItem(STORAGE_KEY_PAYMENTS, JSON.stringify(payments));
+          }
           renderAll();
-          if (showManualToast) showToast('Synced with Google Sheet!');
+          setSyncIndicator("ok", "Live Synced");
+        } else {
+          setSyncIndicator("err", "Sync Error");
         }
       } catch (err) {
-        const statusText = document.getElementById('syncStatusText');
-        if (statusText) statusText.textContent = 'Offline / Retry';
-        if (showManualToast) showToast('Sync failed. Check connection.');
-      } finally {
-        if (spin1) spin1.classList.remove('animate-spin');
-        if (spin2) spin2.classList.remove('animate-spin');
+        setSyncIndicator("err", "Offline (Local)");
       }
+    }
+
+    async function manualSyncNow() {
+      showToast("Syncing with Google Sheet...");
+      await fetchFromGoogleSheet(false);
     }
 
     async function postToSheet(payload) {
-      const url = getSyncUrl();
-      if (!url) return { ok: false };
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
+      const scriptUrl = getScriptUrl();
+      if (!scriptUrl) return null;
+      setSyncIndicator("syncing", "Saving...");
+      try {
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          setSyncIndicator("ok", "Live Synced");
+          return json;
+        }
+        throw new Error(json.error || "Sync failed");
+      } catch (err) {
+        setSyncIndicator("err", "Sync Delayed");
+        return null;
+      }
     }
 
-    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    // 4. RENDERING KPIs, ORDERS TABLE & CUMULATIVE PAYOUTS
+    // =========================================================================
     function renderAll() {
-      renderOrders();
-      if (IS_SELLER_MODE) {
-        renderPaymentSection();
-      } else {
-        updateKPIs();
-      }
+      renderKPIs();
+      renderOrdersTable();
+      updatePayoutDisplays();
     }
 
-    function updateKPIs() {
+    function renderKPIs() {
       if (IS_SELLER_MODE) return;
-      let totalRev = 0, totalDel = 0, totalCost = 0, totalProf = 0, deliveredCnt = 0;
 
-      orders.forEach(o => {
-        const cost = Number(o.itemCost) || 0;
-        const price = Number(o.price) || 0;
-        const del = Number(o.delivery) || 0;
-        const disc = Number(o.discount) || 0;
-        const total = price + del - disc;
-        const profit = price - disc - cost;
+      const totalOrders = orders.length;
+      const deliveredOrders = orders.filter(o => (o.status || "").toLowerCase() === "delivered");
+      const pendingCount = orders.filter(o => (o.status || "").toLowerCase() !== "delivered" && (o.status || "").toLowerCase() !== "returned").length;
 
-        totalRev += total;
-        totalDel += del;
-        totalCost += cost;
-        totalProf += profit;
-        if (o.status === 'Delivered') deliveredCnt++;
-      });
+      const totalCod = orders.reduce((acc, o) => acc + (Number(o.total) || 0), 0);
+      const totalProfit = orders.reduce((acc, o) => acc + (Number(o.profit) || 0), 0);
+      const avgMargin = totalOrders > 0 ? Math.round(totalProfit / totalOrders) : 0;
+      const avgPct = totalCod > 0 ? ((totalProfit / totalCod) * 100).toFixed(1) : "0.0";
 
-      document.getElementById('kpiTotalOrders').textContent = orders.length;
-      document.getElementById('kpiDeliveredCount').innerHTML = `<i class="ph-fill ph-check-circle"></i> <span>${deliveredCnt} Delivered</span>`;
-      document.getElementById('kpiTotalRevenue').textContent = formatLKR(totalRev);
-      document.getElementById('kpiDeliveryCollected').textContent = `Incl. ${formatLKR(totalDel)} delivery`;
-      document.getElementById('kpiTotalCost').textContent = formatLKR(totalCost);
-      document.getElementById('kpiTotalProfit').textContent = formatLKR(totalProf);
+      const payoutStats = calculatePayoutSummary();
 
-      const margin = totalRev > 0 ? Math.round((totalProf / totalRev) * 100) : 0;
-      document.getElementById('kpiProfitMargin').textContent = `${margin}% net margin`;
+      document.getElementById("kpiTotalOrders").textContent = totalOrders;
+      document.getElementById("kpiDeliveredSub").textContent = `${deliveredOrders.length} Delivered • ${pendingCount} In-Progress`;
+      document.getElementById("kpiTotalCod").textContent = `Rs. ${totalCod.toLocaleString()}`;
+      document.getElementById("kpiTotalProfit").textContent = `Rs. ${totalProfit.toLocaleString()}`;
+      document.getElementById("kpiPayableSub").textContent = `Payable to Seller: Rs. ${payoutStats.payableBalance.toLocaleString()}`;
+      document.getElementById("kpiAvgMargin").textContent = `Rs. ${avgMargin.toLocaleString()}`;
+      document.getElementById("kpiAvgPct").textContent = `${avgPct}% net margin`;
     }
 
-    function setStatusFilter(status) {
-      activeFilter = status;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const isSelected = btn.getAttribute('data-filter') === status;
-        btn.className = isSelected
-          ? 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition whitespace-nowrap'
-          : 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition whitespace-nowrap';
-      });
-      renderOrders();
+    function getStatusBadgeClass(status) {
+      const s = (status || "Pending").toLowerCase();
+      if (s === "delivered") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+      if (s === "dispatched") return "bg-sky-500/15 text-sky-300 border-sky-500/30";
+      if (s === "returned") return "bg-rose-500/15 text-rose-300 border-rose-500/30";
+      return "bg-amber-500/15 text-amber-300 border-amber-500/30";
     }
 
-    function getStatusBadgeStyle(status) {
-      switch (status) {
-        case 'Delivered': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-        case 'Dispatched': return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
-        case 'Returned': return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
-        default: return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-      }
-    }
-
-    function renderOrders() {
-      const tbody = document.getElementById('ordersTableBody');
-      const emptyState = document.getElementById('emptyState');
-      const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+    function renderOrdersTable() {
+      const tbody = document.getElementById("ordersTableBody");
+      const emptyState = document.getElementById("emptyState");
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("statusFilter").value;
 
       const filtered = orders.filter(o => {
-        const matchesStatus = activeFilter === 'ALL' || o.status === activeFilter;
-        const haystack = `${o.name} ${o.city} ${o.address} ${o.phone1} ${o.phone2} ${o.colorItem} ${o.tracking}`.toLowerCase();
-        return matchesStatus && (!query || haystack.includes(query));
+        const matchesStatus = statusFilter === "ALL" || (o.status || "Pending").toLowerCase() === statusFilter.toLowerCase();
+        if (!matchesStatus) return false;
+        if (!query) return true;
+        const hay = `${o.number} ${o.tracking} ${o.name} ${o.address} ${o.city} ${o.phone1} ${o.phone2} ${o.colorItem} ${o.note}`.toLowerCase();
+        return hay.includes(query);
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        tbody.innerHTML = "";
+        emptyState.classList.remove("hidden");
         return;
       }
-
-      emptyState.classList.add('hidden');
+      emptyState.classList.add("hidden");
 
       tbody.innerHTML = filtered.map((o, idx) => {
-        const cost = Number(o.itemCost) || 0;
-        const price = Number(o.price) || 0;
-        const del = Number(o.delivery) || 0;
-        const disc = Number(o.discount) || 0;
-        const total = price + del - disc;
-        const profit = price - disc - cost;
-        const rowNum = o.number || (idx + 1);
+        const num = o.number || (idx + 1);
+        const statusClass = getStatusBadgeClass(o.status);
 
-        const adminFinancialCols = IS_SELLER_MODE ? '' : `
-          <td class="py-3.5 px-4 text-right font-medium text-amber-300 whitespace-nowrap">${formatLKR(cost)}</td>
-          <td class="py-3.5 px-4 text-right text-xs text-slate-300 whitespace-nowrap">
-            <div>${formatLKR(price)}</div>
-            <div class="text-[11px] text-slate-500">+ ${formatLKR(del)} del</div>
+        const adminCells = IS_SELLER_MODE ? "" : `
+          <td class="py-3.5 px-4 text-right font-mono text-xs text-slate-400">Rs. ${(Number(o.itemCost) || 0).toLocaleString()}</td>
+          <td class="py-3.5 px-4 text-right font-mono text-xs text-slate-300">
+            <div>Rs. ${(Number(o.price) || 0).toLocaleString()}</div>
+            <div class="text-[10px] text-slate-500">+Rs. ${(Number(o.delivery) || 0).toLocaleString()} del</div>
           </td>
-          <td class="py-3.5 px-4 text-right font-bold text-white whitespace-nowrap">${formatLKR(total)}</td>
-          <td class="py-3.5 px-4 text-right font-extrabold text-emerald-400 whitespace-nowrap">${formatLKR(profit)}</td>
-          <td class="py-3.5 px-4 text-center whitespace-nowrap">
+          <td class="py-3.5 px-4 text-right font-mono text-xs font-bold text-white">Rs. ${(Number(o.total) || 0).toLocaleString()}</td>
+          <td class="py-3.5 px-4 text-right font-mono text-xs font-bold text-emerald-400">Rs. ${(Number(o.profit) || 0).toLocaleString()}</td>
+          <td class="py-3.5 px-4 text-right">
             <div class="inline-flex items-center gap-1">
-              <button onclick="openOrderModal('${o.id}')" title="Edit Order"
-                class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition">
-                <i class="ph-bold ph-pencil-simple text-base"></i>
+              <button onclick="copySheetRow('${o.id}')" title="Copy row for Google Sheet" class="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
               </button>
-              <button onclick="deleteOrder('${o.id}')" title="Delete Order"
-                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
-                <i class="ph-bold ph-trash text-base"></i>
+              <button onclick="openEditOrderModal('${o.id}')" title="Edit Order" class="p-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </button>
+              <button onclick="deleteOrder('${o.id}')" title="Delete Order" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>
           </td>
         `;
 
         return `
-          <tr class="hover:bg-white/[0.02] transition">
-            <td class="py-3.5 px-4 font-semibold text-slate-400 align-top">${rowNum}</td>
-            
-            <!-- Tracking & Status (Editable by both Admin & Seller) -->
-            <td class="py-3.5 px-4 align-top space-y-1.5 min-w-[165px]">
-              <select onchange="handleInlineStatusChange('${o.id}', this.value)"
-                class="w-full px-2.5 py-1 rounded-lg border text-xs font-semibold focus:outline-none cursor-pointer ${getStatusBadgeStyle(o.status)}">
-                <option value="Pending" class="bg-slate-900 text-amber-300" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                <option value="Dispatched" class="bg-slate-900 text-sky-300" ${o.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
-                <option value="Delivered" class="bg-slate-900 text-emerald-300" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                <option value="Returned" class="bg-slate-900 text-rose-300" ${o.status === 'Returned' ? 'selected' : ''}>Returned</option>
+          <tr class="hover:bg-slate-900/40 transition">
+            <td class="py-3.5 px-4 font-mono text-xs text-slate-400 font-semibold">${num}</td>
+            <td class="py-3.5 px-4 space-y-1.5 min-w-[165px]">
+              <select onchange="handleInlineStatusChange('${o.id}', this.value)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer bg-slate-950/90 ${statusClass}">
+                <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Dispatched" ${o.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+                <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                <option value="Returned" ${o.status === 'Returned' ? 'selected' : ''}>Returned</option>
               </select>
-
-              <div class="flex items-center gap-1">
-                <input type="text" value="${escapeHtml(o.tracking)}" placeholder="Tracking #"
-                  onchange="handleInlineTrackingChange('${o.id}', this.value)"
-                  class="w-full px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-white uppercase placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+              <div>
+                <input type="text" value="${escapeHtml(o.tracking || '')}" placeholder="Enter Tracking #"
+                  onblur="handleInlineTrackingChange('${o.id}', this.value)"
+                  onkeydown="if(event.key==='Enter'){this.blur();}"
+                  class="glass-input w-full max-w-[150px] px-2.5 py-1 rounded-lg text-[11px] font-mono uppercase" />
               </div>
             </td>
-
-            <!-- Customer & Address -->
-            <td class="py-3.5 px-4 align-top max-w-xs">
-              <div class="font-semibold text-white">${escapeHtml(o.name)}</div>
-              <div class="text-xs text-slate-400 mt-0.5 leading-snug">${escapeHtml(o.address)}</div>
-              <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 text-slate-300 font-medium">${escapeHtml(o.city)}</span>
-                <span class="text-sky-400 font-mono">${escapeHtml(o.phone1)}</span>
-                ${o.phone2 ? `<span class="text-slate-400 font-mono">/ ${escapeHtml(o.phone2)}</span>` : ''}
+            <td class="py-3.5 px-4 min-w-[210px]">
+              <div class="font-semibold text-white text-xs sm:text-sm">${escapeHtml(o.name)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(o.address)}</div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-medium">${escapeHtml(o.city)}</span>
+                <span class="font-mono text-[11px] text-sky-400">${escapeHtml(o.phone1)}${o.phone2 ? ' / ' + escapeHtml(o.phone2) : ''}</span>
               </div>
             </td>
-
-            <!-- Item & Variant -->
-            <td class="py-3.5 px-4 align-top">
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/25 text-indigo-300 text-xs font-semibold">
-                ${escapeHtml(o.colorItem)}
-              </span>
-              ${o.note ? `<p class="text-xs text-slate-400 mt-1.5 italic">"${escapeHtml(o.note)}"</p>` : ''}
+            <td class="py-3.5 px-4 min-w-[160px]">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 text-xs font-medium text-slate-200">${escapeHtml(o.colorItem)}</span>
+              ${o.note ? `<div class="text-[11px] text-amber-300/90 mt-1">Note: ${escapeHtml(o.note)}</div>` : ''}
             </td>
-
-            ${adminFinancialCols}
+            ${adminCells}
           </tr>
         `;
-      }).join('');
+      }).join("");
     }
 
-    // 7. INLINE TRACKING & STATUS UPDATES (SELLER & ADMIN)
+    // =========================================================================
+    // 5. ADMIN ORDER MODAL (CREATE / EDIT / DELETE)
+    // =========================================================================
+    function populateCatalogDropdowns() {
+      const catSelect = document.getElementById("catalogCategorySelect");
+      if (!catSelect) return;
+      const categories = [...new Set(PRODUCT_CATALOG.map(p => p.category))];
+      categories.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
+      populateCatalogItems();
+    }
+
+    function populateCatalogItems() {
+      const cat = document.getElementById("catalogCategorySelect").value;
+      const itemSelect = document.getElementById("catalogItemSelect");
+      itemSelect.innerHTML = `<option value="">-- Choose Product to Auto-Fill Cost --</option>`;
+
+      PRODUCT_CATALOG.forEach((p, idx) => {
+        if (cat !== "ALL" && p.category !== cat) return;
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.disabled = !p.stock;
+        opt.textContent = p.stock ? `${p.name} — Rs. ${p.cost}` : `${p.name} (OUT OF STOCK)`;
+        itemSelect.appendChild(opt);
+      });
+    }
+
+    function applyCatalogSelection() {
+      const idx = document.getElementById("catalogItemSelect").value;
+      if (idx === "") return;
+      const item = PRODUCT_CATALOG[Number(idx)];
+      if (!item) return;
+      document.getElementById("fColorItem").value = item.name;
+      document.getElementById("fItemCost").value = item.cost;
+      recalcModalPreview();
+    }
+
+    function recalcModalPreview() {
+      const cost = Number(document.getElementById("fItemCost").value) || 0;
+      const price = Number(document.getElementById("fPrice").value) || 0;
+      const del = Number(document.getElementById("fDelivery").value) || 0;
+      const disc = Number(document.getElementById("fDiscount").value) || 0;
+
+      const total = price + del - disc;
+      const profit = price - disc - cost;
+
+      document.getElementById("previewTotal").textContent = `Rs. ${total.toLocaleString()}`;
+      const profEl = document.getElementById("previewProfit");
+      profEl.textContent = `Rs. ${profit.toLocaleString()}`;
+      profEl.className = `ml-1.5 font-bold text-sm ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+
+    function openOrderModal() {
+      if (IS_SELLER_MODE) return;
+      document.getElementById("modalTitle").textContent = "Add New Order";
+      document.getElementById("editOrderId").value = "";
+      document.getElementById("orderForm").reset();
+      document.getElementById("fDelivery").value = 450;
+      document.getElementById("fDiscount").value = 0;
+      recalcModalPreview();
+      document.getElementById("orderModal").classList.remove("hidden");
+    }
+
+    function openEditOrderModal(orderId) {
+      if (IS_SELLER_MODE) return;
+      const o = orders.find(item => item.id === orderId);
+      if (!o) return;
+
+      document.getElementById("modalTitle").textContent = `Edit Order #${o.number || ''}`;
+      document.getElementById("editOrderId").value = o.id;
+      document.getElementById("fName").value = o.name || "";
+      document.getElementById("fCity").value = o.city || "";
+      document.getElementById("fAddress").value = o.address || "";
+      document.getElementById("fPhone1").value = o.phone1 || "";
+      document.getElementById("fPhone2").value = o.phone2 || "";
+      document.getElementById("fColorItem").value = o.colorItem || "";
+      document.getElementById("fItemCost").value = o.itemCost || 0;
+      document.getElementById("fPrice").value = o.price || 0;
+      document.getElementById("fDelivery").value = o.delivery || 0;
+      document.getElementById("fDiscount").value = o.discount || 0;
+      document.getElementById("fTracking").value = o.tracking || "";
+      document.getElementById("fStatus").value = o.status || "Pending";
+      document.getElementById("fNote").value = o.note || "";
+
+      recalcModalPreview();
+      document.getElementById("orderModal").classList.remove("hidden");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.add("hidden");
+    }
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      if (IS_SELLER_MODE) return;
+
+      const editId = document.getElementById("editOrderId").value;
+      const cost = Number(document.getElementById("fItemCost").value) || 0;
+      const price = Number(document.getElementById("fPrice").value) || 0;
+      const delivery = Number(document.getElementById("fDelivery").value) || 0;
+      const discount = Number(document.getElementById("fDiscount").value) || 0;
+
+      const orderPayload = {
+        tracking: document.getElementById("fTracking").value.trim().toUpperCase(),
+        status: document.getElementById("fStatus").value,
+        name: document.getElementById("fName").value.trim(),
+        address: document.getElementById("fAddress").value.trim(),
+        city: document.getElementById("fCity").value.trim(),
+        phone1: document.getElementById("fPhone1").value.trim(),
+        phone2: document.getElementById("fPhone2").value.trim(),
+        itemCost: cost,
+        colorItem: document.getElementById("fColorItem").value.trim(),
+        price: price,
+        delivery: delivery,
+        discount: discount,
+        total: price + delivery - discount,
+        profit: price - discount - cost,
+        note: document.getElementById("fNote").value.trim()
+      };
+
+      closeOrderModal();
+
+      if (editId) {
+        const idx = orders.findIndex(o => o.id === editId);
+        if (idx !== -1) {
+          const existing = orders[idx];
+          orders[idx] = { ...existing, ...orderPayload };
+          localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+          renderAll();
+          showToast("Order updated!");
+
+          if (existing.rowIndex) {
+            await postToSheet({ action: "update", order: orders[idx] });
+          }
+        }
+      } else {
+        const newOrder = {
+          id: "local-" + Date.now(),
+          number: orders.length + 1,
+          ...orderPayload
+        };
+        orders.push(newOrder);
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+        renderAll();
+        showToast("New order added!");
+
+        const res = await postToSheet({ action: "add", order: newOrder });
+        if (res && res.rowIndex) {
+          newOrder.rowIndex = res.rowIndex;
+          localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+        }
+      }
+    }
+
+    async function deleteOrder(orderId) {
+      if (IS_SELLER_MODE) return;
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      const target = orders[idx];
+
+      orders.splice(idx, 1);
+      orders.forEach((o, i) => o.number = i + 1);
+      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+      renderAll();
+      showToast("Order removed");
+
+      if (target.rowIndex) {
+        await postToSheet({ action: "delete", order: target });
+        await fetchFromGoogleSheet(true);
+      }
+    }
+
+    // =========================================================================
+    // 6. INLINE TRACKING & STATUS UPDATES (SELLER & ADMIN)
+    // =========================================================================
     async function handleInlineStatusChange(orderId, newStatus) {
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
@@ -985,481 +1024,277 @@
       localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
       renderAll();
 
-      showToast(`Status updated to ${newStatus}...`);
       if (order.rowIndex) {
-        const res = await postToSheet({
-          action: IS_SELLER_MODE ? 'seller_update' : 'update',
-          order: order
-        });
-        if (res && res.ok) showToast(`Saved ${newStatus} to Sheet!`);
+        const res = await postToSheet({ action: "seller_update", order });
+        if (res && res.ok) showToast(`Status updated to ${newStatus}`);
       }
     }
 
     async function handleInlineTrackingChange(orderId, newTracking) {
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
-      order.tracking = newTracking.trim().toUpperCase();
-      if (order.tracking && order.status === 'Pending') {
-        order.status = 'Dispatched';
-      }
+      const cleanTrack = newTracking.trim().toUpperCase();
+      if (order.tracking === cleanTrack) return;
+      order.tracking = cleanTrack;
       localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
-      renderAll();
 
-      showToast('Saving tracking number...');
       if (order.rowIndex) {
-        const res = await postToSheet({
-          action: IS_SELLER_MODE ? 'seller_update' : 'update',
-          order: order
-        });
-        if (res && res.ok) showToast('Tracking number saved to Sheet!');
+        const res = await postToSheet({ action: "seller_update", order });
+        if (res && res.ok) showToast("Tracking number saved!");
       }
     }
 
-    // 8. SELLER PAYOUT BAR & RECEIPT LOGIC
-    function renderPaymentSection() {
-      const periodSelect = document.getElementById('paymentPeriodSelect');
-      if (!periodSelect) return;
+    // =========================================================================
+    // 7. CUMULATIVE SELLER PAYOUT & RECEIPT LOGIC
+    // =========================================================================
+    function calculatePayoutSummary() {
+      const deliveredProfit = orders
+        .filter(o => (o.status || "").toLowerCase() === "delivered")
+        .reduce((sum, o) => sum + (Number(o.profit) || 0), 0);
 
-      const selectedPeriod = periodSelect.value;
-      const rangeMap = {
-        '2026-12': '01 Dec 2026 – 31 Dec 2026',
-        '2026-11': '01 Nov 2026 – 30 Nov 2026',
-        '2027-01': '01 Jan 2027 – 31 Jan 2027',
-        'ALL': 'All Recorded Orders'
-      };
-      document.getElementById('payPeriodRangeText').textContent = rangeMap[selectedPeriod] || selectedPeriod;
+      const inTransitProfit = orders
+        .filter(o => {
+          const s = (o.status || "").toLowerCase();
+          return s === "pending" || s === "dispatched";
+        })
+        .reduce((sum, o) => sum + (Number(o.profit) || 0), 0);
 
-      let deliveredProfit = 0, deliveredCount = 0;
-      let pendingProfit = 0, pendingCount = 0;
+      const totalPaidOut = payments
+        .filter(p => (p.status || "").toLowerCase() === "paid")
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
 
-      orders.forEach(o => {
-        const profit = (Number(o.price) || 0) - (Number(o.discount) || 0) - (Number(o.itemCost) || 0);
-        if (o.status === 'Delivered') {
-          deliveredProfit += profit;
-          deliveredCount++;
-        } else if (o.status !== 'Returned') {
-          pendingProfit += profit;
-          pendingCount++;
-        }
-      });
+      const payableBalance = Math.max(0, deliveredProfit - totalPaidOut);
 
-      document.getElementById('payPendingProfitText').textContent = formatLKR(pendingProfit);
-      document.getElementById('payPendingOrdersCount').textContent = `(${pendingCount})`;
-      document.getElementById('payDeliveredProfitText').textContent = formatLKR(deliveredProfit);
-      document.getElementById('payDeliveredOrdersCount').textContent = `(${deliveredCount} delivered)`;
+      return { deliveredProfit, inTransitProfit, totalPaidOut, payableBalance };
+    }
 
-      const payRecord = payments.find(p => p.period === selectedPeriod);
-      const badge = document.getElementById('paymentStatusBadge');
-      const receiptInfo = document.getElementById('payReceiptInfoText');
-      const viewBtn = document.getElementById('viewReceiptBtn');
+    function updatePayoutDisplays() {
+      const stats = calculatePayoutSummary();
 
-      if (payRecord && payRecord.status === 'Paid') {
-        badge.textContent = `Paid • ${formatLKR(payRecord.amount)}`;
-        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        receiptInfo.textContent = `Paid ${payRecord.paidDate || ''}`;
-
-        if (payRecord.receipt) {
-          viewBtn.classList.remove('hidden');
-        } else {
-          viewBtn.classList.add('hidden');
-        }
-      } else {
-        badge.textContent = 'Pending';
-        badge.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30';
-        receiptInfo.textContent = 'No receipt yet';
-        viewBtn.classList.add('hidden');
+      const sellerPayableEl = document.getElementById("sellerPayableAmount");
+      if (sellerPayableEl) {
+        sellerPayableEl.textContent = `Rs. ${stats.payableBalance.toLocaleString()}`;
+        document.getElementById("sellerInTransitAmount").textContent = `Rs. ${stats.inTransitProfit.toLocaleString()}`;
+        document.getElementById("sellerTotalPaidAmount").textContent = `Rs. ${stats.totalPaidOut.toLocaleString()}`;
+        document.getElementById("sellerReceiptCount").textContent = payments.length;
       }
-    }
 
-    function openPaymentUploadModal() {
-      if (IS_SELLER_MODE) return;
-      uploadedReceiptBase64 = '';
-      document.getElementById('payUploadPreviewBox').classList.add('hidden');
-      document.getElementById('payModalDate').value = new Date().toISOString().slice(0, 10);
-      onPayModalPeriodChange();
-      const modal = document.getElementById('paymentUploadModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closePaymentUploadModal() {
-      const modal = document.getElementById('paymentUploadModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+      const modalPayableEl = document.getElementById("modalPayableAmt");
+      if (modalPayableEl) {
+        modalPayableEl.textContent = `Rs. ${stats.payableBalance.toLocaleString()}`;
+        document.getElementById("modalInTransitAmt").textContent = `Rs. ${stats.inTransitProfit.toLocaleString()}`;
+        document.getElementById("modalTotalPaidAmt").textContent = `Rs. ${stats.totalPaidOut.toLocaleString()}`;
+        const payInput = document.getElementById("payAmountInput");
+        if (payInput) payInput.value = stats.payableBalance;
       }
+
+      renderPayoutHistory();
     }
 
-    function onPayModalPeriodChange() {
-      const period = document.getElementById('payModalPeriod').value;
-      const existing = payments.find(p => p.period === period);
-      if (existing) {
-        document.getElementById('payModalAmount').value = existing.amount;
-        document.getElementById('payModalStatus').value = existing.status;
-        document.getElementById('payModalDate').value = existing.paidDate || new Date().toISOString().slice(0, 10);
-        document.getElementById('payModalNote').value = existing.note || '';
-        if (existing.receipt) {
-          uploadedReceiptBase64 = existing.receipt;
-          document.getElementById('payUploadPreviewImg').src = existing.receipt;
-          document.getElementById('payUploadPreviewBox').classList.remove('hidden');
-        }
-      } else {
-        let delProf = 0;
-        orders.forEach(o => {
-          if (o.status === 'Delivered') {
-            delProf += (Number(o.price) || 0) - (Number(o.discount) || 0) - (Number(o.itemCost) || 0);
-          }
-        });
-        document.getElementById('payModalAmount').value = delProf;
-        document.getElementById('payModalStatus').value = 'Paid';
-        document.getElementById('payModalNote').value = '';
-      }
+    function openPayoutModal() {
+      pendingReceiptBase64 = "";
+      const statusEl = document.getElementById("receiptUploadStatus");
+      if (statusEl) statusEl.classList.add("hidden");
+      updatePayoutDisplays();
+      document.getElementById("payoutModal").classList.remove("hidden");
     }
 
-    function handleReceiptFileSelect(e) {
+    function openPayoutHistoryModal() {
+      openPayoutModal();
+    }
+
+    function closePayoutModal() {
+      document.getElementById("payoutModal").classList.add("hidden");
+    }
+
+    function handleReceiptUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(evt) {
+        // Compress image slightly using canvas so it fits cleanly in Google Sheets cells
         const img = new Image();
         img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 700;
+          const canvas = document.createElement("canvas");
+          const maxW = 600;
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
+          const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedReceiptBase64 = canvas.toDataURL('image/jpeg', 0.72);
-          document.getElementById('payUploadPreviewImg').src = uploadedReceiptBase64;
-          document.getElementById('payUploadPreviewBox').classList.remove('hidden');
+          pendingReceiptBase64 = canvas.toDataURL("image/jpeg", 0.65);
+          document.getElementById("receiptUploadStatus").classList.remove("hidden");
         };
         img.src = evt.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    async function handlePaymentSave(e) {
-      e.preventDefault();
-      const btn = document.getElementById('savePaymentBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
+    async function submitMarkPaid() {
+      const amount = Number(document.getElementById("payAmountInput").value) || 0;
+      const note = document.getElementById("payNoteInput").value.trim();
 
-      const paymentObj = {
-        period: document.getElementById('payModalPeriod').value,
-        amount: Number(document.getElementById('payModalAmount').value) || 0,
-        status: document.getElementById('payModalStatus').value,
-        paidDate: document.getElementById('payModalDate').value,
-        receipt: uploadedReceiptBase64,
-        note: document.getElementById('payModalNote').value.trim()
-      };
-
-      const idx = payments.findIndex(p => p.period === paymentObj.period);
-      if (idx >= 0) payments[idx] = paymentObj;
-      else payments.push(paymentObj);
-      localStorage.setItem(STORAGE_KEY_PAYMENTS, JSON.stringify(payments));
-
-      try {
-        const res = await postToSheet({ action: 'save_payment', payment: paymentObj });
-        if (res && res.ok) {
-          showToast('Payout & receipt synced to Seller Portal!');
-        } else {
-          showToast('Saved locally (Check Sheet connection).');
-        }
-      } catch (err) {
-        showToast('Saved locally.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Save & Sync Receipt';
-        closePaymentUploadModal();
-      }
-    }
-
-    function openReceiptPreviewModal() {
-      const period = document.getElementById('paymentPeriodSelect')?.value || '2026-12';
-      const rec = payments.find(p => p.period === period);
-      if (!rec || !rec.receipt) {
-        showToast('No receipt image found.');
+      if (amount <= 0) {
+        showToast("Enter a valid payout amount!");
         return;
       }
-      document.getElementById('modalReceiptImg').src = rec.receipt;
-      document.getElementById('modalReceiptMeta').textContent = `${rec.period} • Paid ${formatLKR(rec.amount)} on ${rec.paidDate || ''} ${rec.note ? '(' + rec.note + ')' : ''}`;
-      const modal = document.getElementById('receiptPreviewModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
 
-    function closeReceiptPreviewModal() {
-      const modal = document.getElementById('receiptPreviewModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // 9. ADMIN ORDER MODAL (ADD / EDIT / DELETE)
-    function populateCatalogDropdown() {
-      const sel = document.getElementById('catalogSelect');
-      if (!sel) return;
-      PRODUCT_CATALOG.forEach((item, index) => {
-        const opt = document.createElement('option');
-        opt.value = index;
-        opt.textContent = item.stock
-          ? `${item.category} — ${item.name} (Cost: Rs. ${item.cost})`
-          : `${item.category} — ${item.name} [OUT OF STOCK]`;
-        if (!item.stock) opt.disabled = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    function handleCatalogSelect() {
-      const idx = document.getElementById('catalogSelect').value;
-      if (idx === '') return;
-      const item = PRODUCT_CATALOG[Number(idx)];
-      if (!item) return;
-      document.getElementById('inpColorItem').value = item.name;
-      document.getElementById('inpItemCost').value = item.cost;
-      recalcFormTotals();
-    }
-
-    function recalcFormTotals() {
-      const cost = Number(document.getElementById('inpItemCost').value) || 0;
-      const price = Number(document.getElementById('inpPrice').value) || 0;
-      const delivery = Number(document.getElementById('inpDelivery').value) || 0;
-      const discount = Number(document.getElementById('inpDiscount').value) || 0;
-
-      const total = price + delivery - discount;
-      const profit = price - discount - cost;
-
-      document.getElementById('calcTotalDisplay').textContent = formatLKR(total);
-      document.getElementById('calcProfitDisplay').textContent = formatLKR(profit);
-    }
-
-    function openOrderModal(orderId = null) {
-      if (IS_SELLER_MODE) return;
-      const form = document.getElementById('orderForm');
-      form.reset();
-      document.getElementById('editOrderId').value = '';
-
-      if (orderId) {
-        const o = orders.find(item => item.id === orderId);
-        if (!o) return;
-        document.getElementById('modalTitle').textContent = 'Edit Order';
-        document.getElementById('editOrderId').value = o.id;
-        document.getElementById('inpName').value = o.name;
-        document.getElementById('inpCity').value = o.city;
-        document.getElementById('inpAddress').value = o.address;
-        document.getElementById('inpPhone1').value = o.phone1;
-        document.getElementById('inpPhone2').value = o.phone2 || '';
-        document.getElementById('inpColorItem').value = o.colorItem;
-        document.getElementById('inpItemCost').value = o.itemCost;
-        document.getElementById('inpPrice').value = o.price;
-        document.getElementById('inpDelivery').value = o.delivery;
-        document.getElementById('inpDiscount').value = o.discount || 0;
-        document.getElementById('inpTracking').value = o.tracking || '';
-        document.getElementById('inpStatus').value = o.status || 'Pending';
-        document.getElementById('inpNote').value = o.note || '';
-      } else {
-        document.getElementById('modalTitle').textContent = 'Add New Order';
-        document.getElementById('inpItemCost').value = 1840;
-        document.getElementById('inpPrice').value = 2490;
-        document.getElementById('inpDelivery').value = 450;
-        document.getElementById('inpDiscount').value = 0;
-      }
-
-      recalcFormTotals();
-      const modal = document.getElementById('orderModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeOrderModal() {
-      const modal = document.getElementById('orderModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    async function handleOrderSubmit(e) {
-      e.preventDefault();
-      const btn = document.getElementById('saveOrderBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-
-      const editId = document.getElementById('editOrderId').value;
-      const existing = editId ? orders.find(o => o.id === editId) : null;
-
-      const orderObj = {
-        id: editId || ('local-' + Date.now()),
-        rowIndex: existing ? existing.rowIndex : null,
-        number: existing ? existing.number : (orders.length + 1),
-        tracking: document.getElementById('inpTracking').value.trim().toUpperCase(),
-        status: document.getElementById('inpStatus').value,
-        name: document.getElementById('inpName').value.trim(),
-        address: document.getElementById('inpAddress').value.trim(),
-        city: document.getElementById('inpCity').value.trim(),
-        phone1: document.getElementById('inpPhone1').value.trim(),
-        phone2: document.getElementById('inpPhone2').value.trim(),
-        itemCost: Number(document.getElementById('inpItemCost').value) || 0,
-        colorItem: document.getElementById('inpColorItem').value.trim(),
-        price: Number(document.getElementById('inpPrice').value) || 0,
-        delivery: Number(document.getElementById('inpDelivery').value) || 0,
-        discount: Number(document.getElementById('inpDiscount').value) || 0,
-        note: document.getElementById('inpNote').value.trim()
+      const today = new Date().toISOString().slice(0, 10);
+      const newPayment = {
+        period: `SETTLE-${today}`,
+        amount: amount,
+        status: "Paid",
+        paidDate: today,
+        receipt: pendingReceiptBase64,
+        note: note
       };
 
-      if (editId) {
-        const idx = orders.findIndex(o => o.id === editId);
-        if (idx >= 0) orders[idx] = orderObj;
-      } else {
-        orders.push(orderObj);
-      }
+      payments.push(newPayment);
+      localStorage.setItem(STORAGE_KEY_PAYMENTS, JSON.stringify(payments));
+      pendingReceiptBase64 = "";
+      document.getElementById("payNoteInput").value = "";
+      document.getElementById("payReceiptFile").value = "";
+      document.getElementById("receiptUploadStatus").classList.add("hidden");
 
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
       renderAll();
-      closeOrderModal();
+      showToast(`Rs. ${amount.toLocaleString()} marked Paid! Balance reset.`);
 
-      try {
-        const action = (existing && existing.rowIndex) ? 'update' : 'add';
-        const res = await postToSheet({ action, order: orderObj });
-        if (res && res.ok) {
-          showToast('Order synced to Google Sheet!');
-          await syncWithGoogleSheets(false);
-        }
-      } catch (err) {
-        showToast('Saved locally.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Save Order';
+      await postToSheet({ action: "save_payment", payment: newPayment });
+    }
+
+    function renderPayoutHistory() {
+      const container = document.getElementById("payoutHistoryList");
+      if (!container) return;
+
+      if (payments.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No payouts settled yet.</p>`;
+        return;
       }
-    }
 
-    async function deleteOrder(orderId) {
-      if (IS_SELLER_MODE) return;
-      const order = orders.find(o => o.id === orderId);
-      if (!order) return;
-
-      orders = orders.filter(o => o.id !== orderId);
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
-      renderAll();
-      showToast('Deleting order...');
-
-      if (order.rowIndex) {
-        const res = await postToSheet({ action: 'delete', order });
-        if (res && res.ok) {
-          showToast('Deleted from Google Sheet!');
-          await syncWithGoogleSheets(false);
-        }
-      }
-    }
-
-    // 10. SHARE SELLER LINK, CATALOG & CSV EXPORT
-    function copySellerShareLink() {
-      const baseUrl = window.location.origin + window.location.pathname;
-      const sellerUrl = `${baseUrl}?role=seller`;
-      copyTextToClipboard(sellerUrl);
-      showToast('Seller Portal Link copied! Share with Shyamal.');
-    }
-
-    function openCatalogModal() {
-      const modal = document.getElementById('catalogModal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    }
-
-    function closeCatalogModal() {
-      const modal = document.getElementById('catalogModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function renderCatalogList() {
-      const grid = document.getElementById('catalogGrid');
-      if (!grid) return;
-      const q = (document.getElementById('catalogSearch')?.value || '').toLowerCase();
-      const items = PRODUCT_CATALOG.filter(p => `${p.category} ${p.name}`.toLowerCase().includes(q));
-
-      grid.innerHTML = items.map(p => `
-        <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+      container.innerHTML = [...payments].reverse().map((p, i) => `
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">${escapeHtml(p.category)}</span>
-            <span class="text-sm font-semibold text-white">${escapeHtml(p.name)}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-emerald-400 text-xs">Rs. ${(Number(p.amount) || 0).toLocaleString()}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Paid</span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(p.paidDate || '')}</span>
+            </div>
+            ${p.note ? `<p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(p.note)}</p>` : ''}
           </div>
-          <div class="text-right shrink-0">
-            ${p.stock
-              ? `<span class="text-sm font-bold text-emerald-400">${formatLKR(p.cost)}</span>`
-              : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">OUT OF STOCK</span>`
-            }
-          </div>
+          ${p.receipt ? `
+            <a href="${p.receipt}" target="_blank" download="receipt_${p.paidDate || i}.jpg" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[11px] font-semibold hover:bg-sky-500/25 transition shrink-0">
+              View Receipt
+            </a>
+          ` : `<span class="text-[10px] text-slate-500">No receipt</span>`}
         </div>
-      `).join('');
+      `).join("");
     }
 
-    function openSheetSetupModal() {
-      document.getElementById('appsScriptUrlInput').value = getSyncUrl();
-      const modal = document.getElementById('sheetSetupModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSheetSetupModal() {
-      const modal = document.getElementById('sheetSetupModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveSyncUrl() {
-      const val = document.getElementById('appsScriptUrlInput').value.trim();
-      if (val) {
-        localStorage.setItem(STORAGE_KEY_URL, val);
-        closeSheetSetupModal();
-        syncWithGoogleSheets(true);
-      }
-    }
-
-    function exportCSV() {
-      const headers = ['Tracking', 'Status', 'Number', 'Name', 'Address', 'City', 'Phone 1', 'Phone 2', 'Item Cost', 'Color & Item', 'Price', 'Delivery', 'Discount', 'Total', 'Profit', 'Note'];
-      const rows = orders.map((o, i) => {
-        const total = (Number(o.price) || 0) + (Number(o.delivery) || 0) - (Number(o.discount) || 0);
-        const profit = (Number(o.price) || 0) - (Number(o.discount) || 0) - (Number(o.itemCost) || 0);
-        return [
-          o.tracking, o.status, o.number || (i + 1), o.name, o.address, o.city,
-          o.phone1, o.phone2, o.itemCost, o.colorItem, o.price, o.delivery,
-          o.discount, total, profit, o.note
-        ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+    // =========================================================================
+    // 8. UTILITIES (SELLER LINK, CATALOG MODAL, CSV, SYNC SETTINGS)
+    // =========================================================================
+    function copySellerLink() {
+      const baseUrl = window.location.href.split('?')[0];
+      const sellerUrl = `${baseUrl}?role=seller&api=${encodeURIComponent(getScriptUrl())}`;
+      navigator.clipboard.writeText(sellerUrl).then(() => {
+        showToast("Seller Dispatch Link copied to clipboard!");
       });
+    }
 
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
+    function copySheetRow(orderId) {
+      const o = orders.find(item => item.id === orderId);
+      if (!o) return;
+      const cols = [
+        o.tracking || "", o.status || "Pending", o.number || "",
+        o.name || "", o.address || "", o.city || "",
+        o.phone1 || "", o.phone2 || "", o.itemCost || 0,
+        o.colorItem || "", o.price || 0, o.delivery || 0,
+        o.discount || 0, o.total || 0, o.profit || 0, o.note || ""
+      ];
+      navigator.clipboard.writeText(cols.join("\t")).then(() => {
+        showToast("Row copied! Paste directly into Google Sheet.");
+      });
+    }
+
+    function exportToCSV() {
+      const headers = ["Tracking", "Status", "Number", "Name", "Address", "City", "Phone 1", "Phone 2", "Item Cost", "Color & Item", "Price", "Delivery", "Discount", "Total", "Profit", "Note"];
+      const rows = orders.map(o => [
+        o.tracking, o.status, o.number, o.name, o.address, o.city,
+        o.phone1, o.phone2, o.itemCost, o.colorItem, o.price,
+        o.delivery, o.discount, o.total, o.profit, o.note
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `PC_Verse_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.download = `PC_Verse_LK_Orders_${new Date().toISOString().slice(0,10)}.csv`;
       link.click();
     }
 
-    function copyTextToClipboard(text) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
+    function openCatalogModal() {
+      renderCatalogTable();
+      document.getElementById("catalogModal").classList.remove("hidden");
     }
 
-    let toastTimer;
+    function closeCatalogModal() {
+      document.getElementById("catalogModal").classList.add("hidden");
+    }
+
+    function renderCatalogTable() {
+      const q = (document.getElementById("catalogSearchInput").value || "").toLowerCase();
+      const tbody = document.getElementById("catalogTableBody");
+      const list = PRODUCT_CATALOG.filter(p => `${p.category} ${p.name} ${p.specs}`.toLowerCase().includes(q));
+      tbody.innerHTML = list.map(p => `
+        <tr class="hover:bg-slate-900/50">
+          <td class="py-2.5 px-4 text-slate-400">${escapeHtml(p.category)}</td>
+          <td class="py-2.5 px-4 font-semibold text-white">${escapeHtml(p.name)}</td>
+          <td class="py-2.5 px-4 text-slate-400">${escapeHtml(p.specs)}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-bold ${p.stock ? 'text-emerald-400' : 'text-rose-400'}">
+            ${p.stock ? `Rs. ${p.cost.toLocaleString()}` : 'OUT OF STOCK'}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openSyncModal() {
+      document.getElementById("syncUrlInput").value = getScriptUrl();
+      document.getElementById("syncModal").classList.remove("hidden");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.add("hidden");
+    }
+
+    function saveSyncUrl() {
+      const val = document.getElementById("syncUrlInput").value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEY_URL, val);
+        closeSyncModal();
+        manualSyncNow();
+      }
+    }
+
+    function resetDefaultSyncUrl() {
+      localStorage.setItem(STORAGE_KEY_URL, DEFAULT_SCRIPT_URL);
+      document.getElementById("syncUrlInput").value = DEFAULT_SCRIPT_URL;
+      showToast("Reset to default Google Sheet URL!");
+    }
+
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3000);
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
   </script>
 </body>
