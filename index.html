@@ -140,10 +140,13 @@
           <span id="sellerInTransitAmount" class="text-sm font-bold font-mono text-amber-300">Rs. 0</span>
         </div>
         <div class="h-8 w-px bg-slate-800 hidden sm:block"></div>
-        <div>
-          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Total Paid Out</span>
-          <span id="sellerTotalPaidAmount" class="text-sm font-bold font-mono text-slate-300">Rs. 0</span>
-        </div>
+        <button onclick="openPayoutModal()" title="Click to view payout history" class="text-left group">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 group-hover:text-sky-400 font-semibold flex items-center gap-1 transition">
+            <span>Total Paid Out</span>
+            <svg class="w-3 h-3 text-slate-500 group-hover:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </span>
+          <span id="sellerTotalPaidAmount" class="text-sm font-bold font-mono text-slate-300 group-hover:text-white transition">Rs. 0</span>
+        </button>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openPayoutModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
@@ -402,6 +405,19 @@
             <span class="text-[10px] uppercase text-slate-400 font-semibold block">Total Paid</span>
             <span id="modalTotalPaidAmt" class="text-base sm:text-lg font-extrabold font-mono text-white">Rs. 0</span>
           </div>
+        </div>
+
+        <!-- Bank Account Details Card -->
+        <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="text-[10px] uppercase tracking-wider text-sky-400 font-bold block">Bank Transfer Details</span>
+            <div class="text-xs sm:text-sm font-bold text-white">KSN Maduwantha</div>
+            <div class="text-xs font-mono text-slate-300">91543821 &bull; <span class="text-sky-300 font-sans font-semibold">BOC - Aralaganwila</span></div>
+          </div>
+          <button type="button" onclick="copyBankAccount()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-[11px] font-semibold transition flex items-center gap-1.5 shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copy Acc #</span>
+          </button>
         </div>
 
         <!-- Mark Paid Form (Seller Payout Section) -->
@@ -1193,6 +1209,17 @@
     // =========================================================================
     // 8. UTILITIES (SELLER LINK, CATALOG MODAL, CSV, SYNC SETTINGS)
     // =========================================================================
+    function copyBankAccount() {
+      const text = "91543821";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("Account Number (91543821) copied!");
+    }
+
     function copySellerLink() {
       const baseUrl = window.location.href.split('?')[0];
       const sellerUrl = `${baseUrl}?role=seller&api=${encodeURIComponent(getScriptUrl())}`;
